@@ -1,0 +1,18 @@
+{
+  "orders": [
+    {
+      "id": 1,
+      "reference": "VC-1",
+      "userId": 3,
+      "productId": 101,
+      "product": "Velvet Temptation Body",
+      "sku": "VV-BLK-S",
+      "size": "S",
+      "color": "Obsidian",
+      "quantity": 2,
+      "total": 2598,
+      "status": "pendiente",
+      "createdAt": "2026-03-25T02:19:51.558Z"
+    }
+  ]
+}

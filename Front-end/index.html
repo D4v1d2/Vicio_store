@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vicio Store | Moda atrevida</title>
+    <meta
+      name="description"
+      content="Vicio Store presenta una UI moderna para una tienda de ropa atrevida con stock real, promociones y experiencia de compra clara."
+    />
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <div class="brand-lockup">
+          <span class="brand-mark"></span>
+          <div>
+            <p class="brand-name">Vicio Store</p>
+            <p class="brand-subtitle">Lenceria, corseteria y nightwear para una marca 18+</p>
+          </div>
+        </div>
+        <div class="age-pill">Adults only 18+</div>
+        <div class="account-bar">
+          <span class="account-status" id="account-status">Invitada</span>
+          <a class="account-link account-button-hidden" href="/account.html#favoritos" id="favorites-link">Favoritos <span class="cart-count" id="favorites-count">0</span></a>
+          <a class="account-link" href="/checkout.html" id="cart-link">Carrito <span class="cart-count" id="cart-count">0</span></a>
+          <a class="account-link account-button-hidden" href="/account.html" id="account-link">Mi cuenta</a>
+          <a class="account-link account-button-hidden" href="/admin.html" id="admin-link">Admin</a>
+          <a class="account-link" href="/login.html" id="login-link">Entrar</a>
+          <a class="account-link account-link-secondary" href="/register.html" id="register-link">Crear cuenta</a>
+          <button class="account-link account-button-hidden" type="button" id="logout-button">Salir</button>
+        </div>
+        <nav class="topbar-actions">
+          <a href="#destacados">Top picks</a>
+          <a href="#catalogo">Catalogo</a>
+          <a href="#promo">Promo</a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow" id="hero-eyebrow">Lenceria premium / stock en vivo</p>
+            <h1 id="hero-title">Lenceria y trajes after dark con presencia premium desde la primera visita.</h1>
+            <p class="hero-text" id="hero-description">
+              Cargando catalogo y experiencia de compra...
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#catalogo" id="hero-primary">Explorar</a>
+              <a class="button button-secondary" href="#promo" id="hero-secondary">Promociones</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="category-strip">
+          <div>
+            <p class="section-kicker">Categorias</p>
+            <h2>Explora por mood, silueta y pieza favorita</h2>
+          </div>
+          <div class="category-pills" id="category-pills"></div>
+        </section>
+
+        <section class="editorial-section" id="destacados">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">Radar de tienda</p>
+              <h2>Mas vendidos y mejor valorados en una lectura rapida</h2>
+            </div>
+            <p class="section-caption">
+              Descubre primero las piezas que mas gustan y las que mejor se mueven dentro de la tienda.
+            </p>
+          </div>
+          <div class="editorial-grid">
+            <article class="editorial-panel">
+              <div class="editorial-head">
+                <div>
+                  <p class="section-kicker">Mas vendidos</p>
+                  <h3>Piezas que ya convierten</h3>
+                </div>
+                <span class="info-chip">Por compras registradas</span>
+              </div>
+              <div class="spotlight-grid" id="best-sellers-grid"></div>
+            </article>
+
+            <article class="editorial-panel">
+              <div class="editorial-head">
+                <div>
+                  <p class="section-kicker">Mejor valorados</p>
+                  <h3>Favoritos por experiencia</h3>
+                </div>
+                <span class="info-chip">Promedio de estrellas</span>
+              </div>
+              <div class="spotlight-grid" id="top-rated-grid"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="products-section" id="catalogo">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">Drop destacado</p>
+              <h2>Piezas listas para elegir, guardar o comprar ahora</h2>
+            </div>
+            <p class="section-caption">
+              Filtra por talla, color o precio y encuentra tu siguiente look sin distracciones.
+            </p>
+          </div>
+          <div class="catalog-toolbar">
+            <label class="catalog-search">
+              <span>Buscar</span>
+              <input id="catalog-search" type="search" placeholder="Bodies, corset, satin, crimson..." />
+            </label>
+            <label class="catalog-sort">
+              <span>Ordenar</span>
+              <select id="catalog-sort">
+                <option value="featured">Destacados</option>
+                <option value="price-asc">Precio: menor a mayor</option>
+                <option value="price-desc">Precio: mayor a menor</option>
+                <option value="rating-desc">Mejor valorados</option>
+                <option value="sales-desc">Mas vendidos</option>
+                <option value="stock-desc">Mas stock</option>
+                <option value="name-asc">Nombre A-Z</option>
+              </select>
+            </label>
+            <div class="catalog-meta">
+              <span class="catalog-count" id="catalog-count">0 piezas</span>
+              <span class="catalog-context" id="catalog-context">Explora todo el drop</span>
+            </div>
+          </div>
+          <div class="catalog-filters">
+            <label class="catalog-filter">
+              <span>Talla</span>
+              <select id="catalog-size">
+                <option value="">Todas</option>
+              </select>
+            </label>
+            <label class="catalog-filter">
+              <span>Color</span>
+              <select id="catalog-color">
+                <option value="">Todos</option>
+              </select>
+            </label>
+            <label class="catalog-filter">
+              <span>Disponibilidad</span>
+              <select id="catalog-availability">
+                <option value="all">Todo el stock</option>
+                <option value="in-stock">Con existencia</option>
+                <option value="ready">Listo para vender</option>
+                <option value="low">Ultimas piezas</option>
+              </select>
+            </label>
+            <label class="catalog-filter">
+              <span>Precio desde</span>
+              <input id="catalog-price-min" type="number" min="0" step="1" placeholder="900" />
+            </label>
+            <label class="catalog-filter">
+              <span>Precio hasta</span>
+              <input id="catalog-price-max" type="number" min="0" step="1" placeholder="2200" />
+            </label>
+            <button class="button button-secondary catalog-reset" id="catalog-reset" type="button">Limpiar filtros</button>
+          </div>
+          <div class="product-grid" id="product-grid"></div>
+        </section>
+
+        <section class="experience-section">
+          <div class="experience-card promo-card" id="promo">
+            <p class="section-kicker">Promociones</p>
+            <h3 id="promo-title">Cargando promo...</h3>
+            <p id="promo-message"></p>
+            <div class="promo-code" id="promo-code"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <aside class="catalog-drawer" id="catalog-drawer" aria-hidden="true">
+      <div class="catalog-drawer-backdrop" id="catalog-drawer-backdrop"></div>
+      <div class="catalog-drawer-panel">
+        <button class="catalog-drawer-close" id="catalog-drawer-close" type="button">Cerrar</button>
+        <div class="catalog-drawer-content" id="catalog-drawer-content"></div>
+      </div>
+    </aside>
+
+    <script src="/js/age-gate.js"></script>
+    <script src="/js/layout.js"></script>
+    <script src="/js/cart.js"></script>
+    <script src="/js/app.js"></script>
+  </body>
+</html>

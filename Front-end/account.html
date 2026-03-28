@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mi Cuenta | Vicio Store</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell account-page-shell">
+      <header class="topbar">
+        <div class="brand-lockup">
+          <span class="brand-mark"></span>
+          <div>
+            <p class="brand-name">Vicio Store</p>
+            <p class="brand-subtitle">Perfil, pedidos y control de cuenta</p>
+          </div>
+        </div>
+        <div class="age-pill">Mi cuenta</div>
+        <div class="account-bar">
+          <a class="account-link" href="/">Catalogo</a>
+          <a class="account-link account-button-hidden" href="/admin.html" id="account-admin-shortcut">Admin</a>
+        </div>
+      </header>
+
+      <main class="account-layout">
+        <section class="account-hero">
+          <div class="account-hero-main">
+            <div class="account-avatar" id="account-avatar">VS</div>
+            <div class="account-identity">
+              <div class="account-role-row">
+                <span class="info-chip" id="account-role-badge">Cliente</span>
+                <span class="info-chip" id="account-status-badge">Sesion activa</span>
+              </div>
+              <h1 class="account-name" id="account-name">Cargando perfil...</h1>
+              <p class="auth-text" id="account-copy">Cargando tu perfil...</p>
+              <div class="account-quick-meta" id="account-quick-meta"></div>
+            </div>
+          </div>
+          <div class="account-hero-side">
+            <div class="account-stat-grid" id="account-stat-grid"></div>
+            <div class="account-admin-link" id="account-admin-link"></div>
+          </div>
+        </section>
+
+        <section class="account-dashboard">
+          <article class="account-panel">
+            <div class="admin-panel-head">
+              <div>
+                <p class="section-kicker">Perfil</p>
+                <h2>Editar datos</h2>
+              </div>
+              <p class="section-caption">Actualiza tu nombre, telefono y fecha de nacimiento directamente en la base de datos.</p>
+            </div>
+            <form class="admin-form" id="profile-form">
+              <div class="admin-form-grid">
+                <label class="field">
+                  <span>Nombre</span>
+                  <input name="nombre" id="profile-nombre" type="text" required />
+                </label>
+                <label class="field">
+                  <span>Apellido</span>
+                  <input name="apellido" id="profile-apellido" type="text" />
+                </label>
+              </div>
+              <div class="admin-form-grid">
+                <label class="field">
+                  <span>Telefono</span>
+                  <input name="telefono" id="profile-telefono" type="text" />
+                </label>
+                <label class="field">
+                  <span>Fecha de nacimiento</span>
+                  <input name="fechaNacimiento" id="profile-fecha-nacimiento" type="date" />
+                </label>
+              </div>
+              <label class="field">
+                <span>Email</span>
+                <input id="profile-email" type="email" disabled />
+              </label>
+              <button class="button button-primary" type="submit">Guardar cambios</button>
+            </form>
+            <p class="admin-feedback" id="profile-feedback"></p>
+          </article>
+
+          <article class="account-panel">
+            <div class="admin-panel-head">
+              <div>
+                <p class="section-kicker">Resumen</p>
+                <h2>Tu actividad reciente</h2>
+              </div>
+              <p class="section-caption">Lectura rapida de tu relacion con la tienda, pedidos y estado actual.</p>
+            </div>
+            <div class="account-summary-cards" id="account-summary"></div>
+          </article>
+        </section>
+
+        <section class="account-panel">
+          <div class="admin-panel-head">
+            <div>
+              <p class="section-kicker">Pedidos</p>
+              <h2>Tus compras recientes</h2>
+            </div>
+            <p class="section-caption">Cada pedido mantiene referencia, variante elegida, total y estado actual.</p>
+          </div>
+          <div class="orders-list" id="orders-list"></div>
+        </section>
+
+        <section class="account-panel" id="favoritos">
+          <div class="admin-panel-head">
+            <div>
+              <p class="section-kicker">Favoritos</p>
+              <h2>Tus piezas guardadas</h2>
+            </div>
+            <p class="section-caption">Un acceso rapido a lo que te gusto para volver a comprar despues.</p>
+          </div>
+          <div class="account-favorites-grid" id="account-favorites-grid"></div>
+        </section>
+
+        <section class="account-panel" id="direcciones">
+          <div class="admin-panel-head">
+            <div>
+              <p class="section-kicker">Direcciones</p>
+              <h2>Tus direcciones guardadas</h2>
+            </div>
+            <p class="section-caption">Guardalas una vez y luego usalas directamente en checkout.</p>
+          </div>
+          <form class="admin-form" id="address-form">
+            <div class="maps-address-box">
+              <div class="admin-panel-head admin-subhead">
+                <div>
+                  <p class="section-kicker">Google Maps</p>
+                  <h3>Autocompleta tu direccion</h3>
+                </div>
+              </div>
+              <p class="section-caption" id="google-maps-address-copy">
+                Si la integracion esta activa, puedes buscar tu direccion y completar el formulario mas rapido.
+              </p>
+              <div class="google-maps-address-shell account-button-hidden" id="google-maps-address-shell"></div>
+              <p class="auth-feedback" id="google-maps-address-feedback"></p>
+            </div>
+            <label class="field">
+              <span>Calle y numero</span>
+              <input id="address-street-line" name="streetLine" type="text" placeholder="Av. Noche 145, Int 4B" required />
+            </label>
+            <div class="admin-form-grid">
+              <label class="field">
+                <span>Ciudad</span>
+                <input id="address-city" name="city" type="text" placeholder="Cancun" required />
+              </label>
+              <label class="field">
+                <span>Codigo postal</span>
+                <input id="address-postal-code" name="postalCode" type="text" placeholder="77500" required />
+              </label>
+            </div>
+            <label class="field">
+              <span>Referencias</span>
+              <textarea id="address-references" name="references" rows="3" placeholder="Porton negro, recepcion o algun punto de referencia"></textarea>
+            </label>
+            <button class="button button-primary" type="submit">Guardar direccion</button>
+          </form>
+          <p class="admin-feedback" id="address-feedback"></p>
+          <div class="account-addresses-grid" id="account-addresses-grid"></div>
+        </section>
+      </main>
+    </div>
+    <script src="/js/age-gate.js"></script>
+    <script src="/js/layout.js"></script>
+    <script src="/js/cart.js"></script>
+    <script src="/js/account.js"></script>
+  </body>
+</html>

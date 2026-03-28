@@ -1,0 +1,30 @@
+{
+  "name": "vicio_store",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Configuracion base de Node.js para Vicio_store",
+  "main": "Back-end/server.js",
+  "scripts": {
+    "start": "node Back-end/server.js",
+    "dev": "nodemon Back-end/server.js",
+    "db:test": "node Back-end/scripts/db-test.js",
+    "db:init": "node Back-end/scripts/db-init.js",
+    "db:seed": "node Back-end/scripts/db-seed.js",
+    "admin:grant": "node Back-end/scripts/grant-admin.js"
+  },
+  "engines": {
+    "node": ">=22.14.0"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.6.1",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "express-session": "^1.18.1",
+    "pg": "^8.16.3",
+    "winston": "^3.17.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

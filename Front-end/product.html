@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Producto | Vicio Store</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell product-page-shell">
+      <header class="topbar">
+        <div class="brand-lockup">
+          <span class="brand-mark"></span>
+          <div>
+            <p class="brand-name">Vicio Store</p>
+            <p class="brand-subtitle">Ficha premium de producto</p>
+          </div>
+        </div>
+        <div class="age-pill">Detail view</div>
+        <div class="account-bar">
+          <span class="account-status" id="product-session-status">Verificando sesion...</span>
+          <a class="account-link" href="/">Catalogo</a>
+          <a class="account-link" href="/checkout.html">Carrito <span class="cart-count" id="product-cart-count">0</span></a>
+          <a class="account-link account-button-hidden" href="/account.html" id="product-account-link">Mi cuenta</a>
+          <a class="account-link" href="/login.html" id="product-login-link">Entrar</a>
+        </div>
+      </header>
+
+      <main class="product-page-layout">
+        <section class="product-page-main">
+          <div class="catalog-empty" id="product-page-loading">
+            <h1>Cargando producto...</h1>
+            <p>Estamos preparando la ficha premium de esta pieza.</p>
+          </div>
+          <article class="product-detail-card admin-hidden" id="product-detail-card">
+            <div class="product-detail-gallery" id="product-detail-gallery"></div>
+            <div class="product-detail-copy">
+              <p class="section-kicker" id="product-detail-category">Categoria</p>
+              <h1 class="product-detail-title" id="product-detail-title">Producto</h1>
+              <p class="product-detail-description" id="product-detail-description"></p>
+
+              <div class="product-detail-summary">
+                <div>
+                  <span class="product-detail-price" id="product-detail-price"></span>
+                  <p class="product-detail-stock" id="product-detail-stock"></p>
+                </div>
+                <div class="product-detail-metrics" id="product-detail-metrics"></div>
+              </div>
+
+              <div class="product-detail-actions">
+                <label class="field">
+                  <span>Variante</span>
+                  <select id="product-variant-select"></select>
+                </label>
+                <div class="product-detail-cta-row">
+                  <button class="button button-secondary" type="button" id="product-favorite-button">♡ Guardar</button>
+                  <button class="button button-secondary" type="button" id="product-add-cart-button">Agregar al carrito</button>
+                  <a class="button button-primary" href="/checkout.html" id="product-buy-link">Comprar ahora</a>
+                </div>
+                <p class="auth-feedback" id="product-action-feedback"></p>
+              </div>
+
+              <div class="product-detail-panels">
+                <article class="product-detail-panel">
+                  <span>Material</span>
+                  <strong id="product-detail-material"></strong>
+                  <p>La ficha mantiene claro el acabado de la pieza y su tacto visual.</p>
+                </article>
+                <article class="product-detail-panel">
+                  <span>Cuidado</span>
+                  <strong id="product-detail-care"></strong>
+                  <p>Instrucciones discretas para conservar fit, encaje, satin y estructura.</p>
+                </article>
+                <article class="product-detail-panel">
+                  <span>Guia rapida</span>
+                  <strong id="product-detail-guide"></strong>
+                  <p>Resume tallas, colores y lectura general antes de mandar a checkout.</p>
+                </article>
+              </div>
+
+              <div class="product-detail-variants">
+                <div class="admin-panel-head product-detail-subhead">
+                  <div>
+                    <p class="section-kicker">Variantes</p>
+                    <h2>Stock real por talla y color</h2>
+                  </div>
+                </div>
+                <div class="product-detail-variant-list" id="product-detail-variant-list"></div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <aside class="product-page-side">
+          <section class="product-side-card">
+            <div class="admin-panel-head">
+              <div>
+                <p class="section-kicker">Comentarios</p>
+                <h2>Prueba social</h2>
+              </div>
+            </div>
+            <div class="drawer-comments-summary product-comments-summary">
+              <span class="info-chip" id="product-comments-count">0 comentarios</span>
+              <span class="info-chip" id="product-comments-rating">Sin calificacion aun</span>
+            </div>
+            <div id="product-comment-form-shell"></div>
+            <div class="drawer-comments-list" id="product-comments-list"></div>
+          </section>
+
+          <section class="product-side-card">
+            <div class="admin-panel-head">
+              <div>
+                <p class="section-kicker">Relacionados</p>
+                <h2>Mas piezas para explorar</h2>
+              </div>
+            </div>
+            <div class="product-related-grid" id="product-related-grid"></div>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <script src="/js/age-gate.js"></script>
+    <script src="/js/layout.js"></script>
+    <script src="/js/cart.js"></script>
+    <script src="/js/product-detail.js"></script>
+  </body>
+</html>

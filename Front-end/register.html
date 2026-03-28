@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Registro | Vicio Store</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body class="auth-page">
+    <main class="auth-shell">
+      <section class="auth-card">
+        <a class="auth-back" href="/">Volver al catalogo</a>
+        <p class="eyebrow">Registro</p>
+        <h1 class="auth-title">Crea tu cuenta para comprar sin friccion.</h1>
+        <p class="auth-text">Guardaremos tus datos basicos para que puedas iniciar sesion y continuar con tu compra.</p>
+
+        <form class="auth-form" id="register-form">
+          <label class="field">
+            <span>Nombre</span>
+            <input type="text" name="nombre" placeholder="Tu nombre" required />
+          </label>
+          <label class="field">
+            <span>Apellido</span>
+            <input type="text" name="apellido" placeholder="Tu apellido" />
+          </label>
+          <label class="field">
+            <span>Telefono</span>
+            <input type="tel" name="telefono" placeholder="Opcional" />
+          </label>
+          <label class="field">
+            <span>Email</span>
+            <input type="email" name="email" placeholder="tu@email.com" required />
+          </label>
+          <label class="field">
+            <span>Password</span>
+            <input type="password" name="password" placeholder="Minimo 6 caracteres" required />
+          </label>
+          <button class="button button-primary auth-submit" type="submit">Crear cuenta</button>
+        </form>
+
+        <p class="auth-feedback" id="auth-feedback"></p>
+        <p class="auth-switch">¿Ya tienes cuenta? <a href="/login.html">Iniciar sesion</a></p>
+      </section>
+    </main>
+    <script src="/js/age-gate.js"></script>
+    <script src="/js/layout.js"></script>
+    <script src="/js/auth.js"></script>
+  </body>
+</html>

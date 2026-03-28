@@ -1,0 +1,34 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "email": "tester_1774404751826@viciostore.local",
+      "passwordHash": "$2a$10$FWO2A6ucQuV..Ldn8/TNH.r3.Rq7BQVV/5B1SFejbRLMQvyoZtUzm",
+      "roleId": 2,
+      "nombre": "Test",
+      "apellido": "Buyer",
+      "telefono": "5550001111",
+      "createdAt": "2026-03-25T02:12:31.905Z"
+    },
+    {
+      "id": 2,
+      "email": "dd6163678@gmail.com",
+      "passwordHash": "$2a$10$OYNPC/XTVTZXpWEfvk5YmeZHXpwQS9kweX7Z.poq3I8sKgyYIvf2K",
+      "roleId": 2,
+      "nombre": "Carlos David",
+      "apellido": "Avila Dominguez",
+      "telefono": "9988601310",
+      "createdAt": "2026-03-25T02:18:06.885Z"
+    },
+    {
+      "id": 3,
+      "email": "buyer_1774405191477@viciostore.local",
+      "passwordHash": "$2a$10$qDi3MNABiMs.STvM8tBH8u8vvcthXIBP7Ncu.HrXTl1A82pTzJ0Vi",
+      "roleId": 2,
+      "nombre": "Account",
+      "apellido": "Tester",
+      "telefono": "5559990000",
+      "createdAt": "2026-03-25T02:19:51.555Z"
+    }
+  ]
+}

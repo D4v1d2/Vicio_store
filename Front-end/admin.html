@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Catalogo | Vicio Store</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell admin-shell">
+      <header class="topbar">
+        <div class="brand-lockup">
+          <span class="brand-mark"></span>
+          <div>
+            <p class="brand-name">Vicio Store Admin</p>
+            <p class="brand-subtitle">Carga de catalogo, variantes e inventario desde la app</p>
+          </div>
+        </div>
+        <div class="age-pill">Control interno</div>
+        <div class="account-bar">
+          <span class="account-status" id="admin-session-status">Verificando sesion...</span>
+          <a class="account-link" href="/">Storefront</a>
+          <a class="account-link" href="/account.html">Mi cuenta</a>
+        </div>
+      </header>
+
+      <main class="admin-layout">
+        <section class="admin-hero">
+          <div>
+            <p class="eyebrow">Catalog control</p>
+            <h1>Sube piezas nuevas al drop sin salir de la app.</h1>
+            <p class="hero-text" id="admin-copy">
+              Validando tu sesion admin y cargando categorias, productos y almacenes...
+            </p>
+          </div>
+          <div class="stat-grid" id="admin-stat-grid"></div>
+        </section>
+
+        <div class="admin-grid">
+          <section class="admin-panel">
+            <div class="admin-panel-head">
+              <div>
+                <p class="section-kicker">Categorias</p>
+                <h2>Crear categoria nueva</h2>
+              </div>
+              <p class="section-caption">Agrega una familia nueva para el catalogo y queda disponible al instante.</p>
+            </div>
+            <form class="admin-form" id="category-form">
+              <label class="field">
+                <span>Nombre de categoria</span>
+                <input name="nombre" type="text" placeholder="Lace Couture" required />
+              </label>
+              <label class="field">
+                <span>Descripcion</span>
+                <textarea name="descripcion" rows="4" placeholder="Sets, transparencias o siluetas que define esta linea."></textarea>
+              </label>
+              <button class="button button-primary" type="submit">Guardar categoria</button>
+            </form>
+            <p class="admin-feedback" id="category-feedback"></p>
+            <div class="admin-chip-list" id="admin-category-list"></div>
+          </section>
+
+          <section class="admin-panel admin-panel-wide">
+            <div class="admin-panel-head">
+              <div>
+                <p class="section-kicker">Productos</p>
+                <h2>Subir producto al catalogo</h2>
+              </div>
+              <p class="section-caption">Se guarda producto, imagen, variantes, inventario y movimiento de entrada en PostgreSQL.</p>
+            </div>
+            <form class="admin-form" id="product-form">
+              <div class="admin-form-grid">
+                <label class="field">
+                  <span>Categoria</span>
+                  <select name="categoryId" id="product-category" required></select>
+                </label>
+                <label class="field">
+                  <span>Almacen</span>
+                  <select name="warehouseId" id="product-warehouse"></select>
+                </label>
+              </div>
+
+              <div class="admin-form-grid">
+                <label class="field">
+                  <span>Nombre del producto</span>
+                  <input name="name" type="text" placeholder="Midnight Lace Corset" required />
+                </label>
+                <label class="field">
+                  <span>URL de imagen</span>
+                  <input name="imageUrl" type="url" placeholder="https://..." />
+                </label>
+              </div>
+
+              <label class="field">
+                <span>Descripcion larga</span>
+                <textarea name="description" rows="4" placeholder="Cuenta el fit, el mood, el escote, el acabado y la intencion visual." required></textarea>
+              </label>
+
+              <div class="admin-form-grid">
+                <label class="field">
+                  <span>Material</span>
+                  <input name="material" type="text" placeholder="Encaje floral, satin stretch, mesh suave" />
+                </label>
+                <label class="field">
+                  <span>Cuidado</span>
+                  <input name="care" type="text" placeholder="Lavar a mano con agua fria" />
+                </label>
+              </div>
+
+              <div class="variant-builder">
+                <div class="admin-panel-head admin-subhead">
+                  <div>
+                    <p class="section-kicker">Variantes</p>
+                    <h3>SKU, talla, color, precio y stock</h3>
+                  </div>
+                  <button class="button button-secondary" id="add-variant" type="button">Agregar variante</button>
+                </div>
+                <div class="variant-stack" id="variant-stack"></div>
+              </div>
+
+              <button class="button button-primary" type="submit">Publicar producto</button>
+            </form>
+            <p class="admin-feedback" id="product-feedback"></p>
+          </section>
+        </div>
+
+        <section class="admin-panel">
+          <div class="admin-panel-head">
+            <div>
+              <p class="section-kicker">Catalogo actual</p>
+              <h2>Piezas publicadas</h2>
+            </div>
+            <p class="section-caption">Vista rapida de lo que ya existe en la tienda con precio base, stock e imagen.</p>
+          </div>
+          <div class="admin-product-grid" id="admin-product-grid"></div>
+        </section>
+
+        <div class="admin-grid admin-grid-secondary">
+          <section class="admin-panel admin-panel-wide">
+            <div class="admin-panel-head">
+              <div>
+                <p class="section-kicker">Edicion</p>
+                <h2>Producto seleccionado</h2>
+              </div>
+              <p class="section-caption">Actualiza datos base, revisa variantes y ajusta inventario sin salir del panel.</p>
+            </div>
+            <div class="catalog-empty" id="admin-editor-empty">
+              <h3>Selecciona una pieza del catalogo</h3>
+              <p>Desde aqui podras editar nombre, imagen, descripcion, precio, stock y limpiar variantes antiguas.</p>
+            </div>
+            <div class="admin-editor-shell admin-hidden" id="admin-editor-shell">
+              <form class="admin-form" id="product-edit-form">
+                <div class="admin-form-grid">
+                  <label class="field">
+                    <span>Categoria</span>
+                    <select name="categoryId" id="edit-product-category" required></select>
+                  </label>
+                  <label class="field">
+                    <span>Imagen principal</span>
+                    <input name="imageUrl" id="edit-product-image" type="url" placeholder="https://..." />
+                  </label>
+                </div>
+
+                <label class="field">
+                  <span>Nombre del producto</span>
+                  <input name="name" id="edit-product-name" type="text" required />
+                </label>
+
+                <label class="field">
+                  <span>Descripcion larga</span>
+                  <textarea name="description" id="edit-product-description" rows="4" required></textarea>
+                </label>
+
+                <div class="admin-form-grid">
+                  <label class="field">
+                    <span>Material</span>
+                    <input name="material" id="edit-product-material" type="text" />
+                  </label>
+                  <label class="field">
+                    <span>Cuidado</span>
+                    <input name="care" id="edit-product-care" type="text" />
+                  </label>
+                </div>
+
+                <button class="button button-primary" type="submit">Guardar cambios del producto</button>
+              </form>
+              <p class="admin-feedback" id="product-edit-feedback"></p>
+
+              <div class="admin-panel-head admin-subhead">
+                <div>
+                  <p class="section-kicker">Variantes activas</p>
+                  <h3>Precio, stock y disponibilidad</h3>
+                </div>
+                <span class="info-chip" id="variant-editor-count">0 variantes</span>
+              </div>
+              <div class="admin-variant-editor" id="admin-variant-editor"></div>
+              <p class="admin-feedback" id="variant-edit-feedback"></p>
+            </div>
+          </section>
+
+          <section class="admin-panel">
+            <div class="admin-panel-head">
+              <div>
+                <p class="section-kicker">Moderacion</p>
+                <h2>Comentarios recientes</h2>
+              </div>
+              <p class="section-caption">Revisa prueba social y elimina comentarios cuando haga falta moderacion.</p>
+            </div>
+            <div class="admin-comments-list" id="admin-comments-list"></div>
+            <p class="admin-feedback" id="comments-feedback"></p>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <script src="/js/age-gate.js"></script>
+    <script src="/js/layout.js"></script>
+    <script src="/js/admin.js"></script>
+  </body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Checkout | Vicio Store</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell account-page-shell">
+      <header class="topbar">
+        <div class="brand-lockup">
+          <span class="brand-mark"></span>
+          <div>
+            <p class="brand-name">Vicio Store</p>
+            <p class="brand-subtitle">Carrito y checkout</p>
+          </div>
+        </div>
+        <div class="age-pill">Checkout</div>
+        <div class="account-bar">
+          <a class="account-link" href="/">Seguir comprando</a>
+          <a class="account-link" href="/account.html">Mi cuenta</a>
+        </div>
+      </header>
+
+      <main class="checkout-layout">
+        <section class="checkout-main-panel">
+          <div class="admin-panel-head">
+            <div>
+              <p class="eyebrow">Tu carrito</p>
+              <h1 class="auth-title">Confirma tu compra.</h1>
+            </div>
+            <p class="section-caption" id="checkout-copy">Preparando tu resumen...</p>
+          </div>
+          <div class="checkout-cart-list" id="checkout-cart-list"></div>
+        </section>
+
+        <aside class="checkout-side-panel">
+          <div class="admin-panel-head">
+            <div>
+              <p class="section-kicker">Resumen</p>
+              <h2>Total actual</h2>
+            </div>
+          </div>
+          <div class="checkout-coupon-box">
+            <label class="field">
+              <span>Cupon</span>
+              <input id="checkout-coupon-input" type="text" placeholder="VELVET10" />
+            </label>
+            <button class="button button-secondary" id="checkout-coupon-button" type="button">Aplicar cupon</button>
+            <p class="auth-feedback" id="checkout-coupon-feedback"></p>
+          </div>
+          <div class="checkout-coupon-box">
+            <label class="field">
+              <span>Direccion de envio</span>
+              <select id="checkout-address-select"></select>
+            </label>
+            <p class="auth-feedback" id="checkout-address-feedback"></p>
+          </div>
+          <div class="checkout-coupon-box">
+            <label class="field">
+              <span>Metodo de pago</span>
+              <select id="checkout-payment-method-select"></select>
+            </label>
+            <p class="auth-feedback" id="checkout-payment-feedback"></p>
+            <div class="checkout-payment-card" id="checkout-payment-card"></div>
+          </div>
+          <div class="checkout-coupon-box" id="checkout-gateway-box" hidden>
+            <label class="field">
+              <span>Proveedor de pago</span>
+              <select id="checkout-payment-gateway-select"></select>
+            </label>
+            <p class="auth-feedback" id="checkout-gateway-feedback"></p>
+            <div class="checkout-payment-card" id="checkout-gateway-card"></div>
+          </div>
+          <div class="checkout-summary" id="checkout-summary"></div>
+          <button class="button button-primary auth-submit" id="checkout-button" type="button">Confirmar pedido</button>
+          <p class="auth-feedback" id="checkout-feedback"></p>
+        </aside>
+      </main>
+    </div>
+    <script src="/js/age-gate.js"></script>
+    <script src="/js/layout.js"></script>
+    <script src="/js/cart.js"></script>
+    <script src="/js/checkout.js"></script>
+  </body>
+</html>

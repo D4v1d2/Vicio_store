@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Entrar | Vicio Store</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body class="auth-page">
+    <main class="auth-shell">
+      <section class="auth-card">
+        <a class="auth-back" href="/">Volver al catalogo</a>
+        <p class="eyebrow">Inicio de sesion</p>
+        <h1 class="auth-title">Entra para comprar tus sets favoritos.</h1>
+        <p class="auth-text">Tu sesion te permitira continuar con compra, revisar tu cuenta y confirmar pedidos demo.</p>
+
+        <form class="auth-form" id="login-form">
+          <label class="field">
+            <span>Email</span>
+            <input type="email" name="email" placeholder="tu@email.com" required />
+          </label>
+          <label class="field">
+            <span>Password</span>
+            <input type="password" name="password" placeholder="Minimo 6 caracteres" required />
+          </label>
+          <button class="button button-primary auth-submit" type="submit">Entrar</button>
+        </form>
+
+        <p class="auth-feedback" id="auth-feedback"></p>
+        <p class="auth-switch">¿Aun no tienes cuenta? <a href="/register.html">Crear cuenta</a></p>
+      </section>
+    </main>
+    <script src="/js/age-gate.js"></script>
+    <script src="/js/layout.js"></script>
+    <script src="/js/auth.js"></script>
+  </body>
+</html>
